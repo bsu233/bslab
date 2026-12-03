@@ -1,1 +1,21 @@
+#MOLINFO STRUCTURE=dynamic1.pdb
+WHOLEMOLECULES ENTITY0=154942-155101
+
+
+#all POPC 
+popc: GROUP NDX_FILE=index_popc_P.ndx
+#popc中心
+popc_cent: CENTER ATOMS=popc
+
+#MYR center
+vp4_myr: CENTER ATOMS=154942-154946 #VP4_GLYM
+
+Dis: DISTANCE ATOMs=popc_cent,vp4_myr COMPONENTS
+
+Dis_z: COMBINE ARG=Dis.z PERIODIC=NO
+
+bb: RESTRAINT ARG=Dis_z KAPPA=4184.1 AT=DD
+
+PRINT ARG=Dis_z FILE=Dis_z.dat STRIDE=1000
+PRINT ARG=bb.bias FILE=bias.dat STRIDE=1000
 
