@@ -1,1 +1,25 @@
+# Activate MOLINFO functionalities
+MOLINFO STRUCTURE=ref_em.pdb
+WHOLEMOLECULES ENTITY0=1-279
+alpha: ALPHARMSD RESIDUES=1-20 TYPE=OPTIMAL R_0=0.1 D_0=0.02
 
+# Activate well-tempered metadynamics
+METAD ...
+   ARG=alpha
+   # Deposit a Gaussian every 500 time steps, with initial height equal to 1.2 kJ/mol 
+   PACE=200 HEIGHT=4
+   # The bias factor should be wisely chosen 
+   BIASFACTOR=20
+   # Gaussian width (sigma) should be chosen based on CV fluctuation in unbiased run 
+   SIGMA=1
+   #CALC_RCT
+   TEMP=300.0
+   LABEL=metad
+   GRID_MIN=-2
+   GRID_MAX=20
+   # Gaussians will be written to file and also stored on grid 
+   FILE=HILLS
+... METAD
+# Print both collective variables on COLVAR file every 10 steps
+PRINT ARG=alpha FILE=alpha.dat STRIDE=2000
+PRINT ARG=metad.* FILE=metad_data.dat STRIDE=2000                                                  
