@@ -1,2 +1,9 @@
-This folder contains all the scripts used for the VP4 project.
+# Scripts for the Article
 
+This folder contains all scripts used in the article published in *eLife*:
+
+**“Myristoylation licenses disordered viral VP4 protein to anchor to and perforate the membrane through phase separation”**
+
+The contents include: Simulation input files, Analysis scripts, and Plotting scripts
+
+These files are provided to support the analyses and reproducibility of the study. Please refer to the article for details on the methods, parameters, and analysis workflow.
