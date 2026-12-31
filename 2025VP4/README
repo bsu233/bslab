@@ -2,7 +2,8 @@
 
 This folder contains all scripts used in the article published in *eLife*:
 
-**“Myristoylation licenses disordered viral VP4 protein to anchor to and perforate the membrane through phase separation”**
+“Myristoylation licenses disordered viral VP4 protein to anchor to and perforate the membrane through phase separation”
+--> Huang, Deng, Liu et al. eLife 2026;15:RP111302. DOI: https://doi.org/10.7554/eLife.111302
 
 The contents include: Simulation input files, Analysis scripts, and Plotting scripts
 
